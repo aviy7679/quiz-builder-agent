@@ -3,7 +3,7 @@
 [![CI](https://github.com/aviy/quiz-builder-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/aviy/quiz-builder-agent/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/aviy/quiz-builder-agent)](https://github.com/aviy/quiz-builder-agent/releases/latest)
 
-**QuizBuilder** הוא Agent ממוקד-משימה (לא צ'אט כללי): הוא מקבל חומר לימוד – קובץ `txt` / `md` / `pdf` / `docx`
+**QuizBuilder** הוא Agent ממוקד-משימה: הוא מקבל חומר לימוד – קובץ `txt` / `md` / `pdf` / `docx`
 או טקסט מודבק – ומייצר ממנו **מבחן רב-ברירה** עם מפתח תשובות, הסבר לכל תשובה וציון המקור בחומר.
 כל שאלה מעוגנת בחומר בלבד ועוברת בקרת איכות, והשמירה לקובץ מתבצעת רק אחרי אישור המשתמש.
 
@@ -265,4 +265,4 @@ pyinstaller packaging/agent.spec --noconfirm       # -> dist/agent.exe
 
 ---
 
-**יוצרת:** Avigail · aviy7679@gmail.com · רישיון MIT
+**יוצרת:** Avigail · aviy7679@gmail.com
