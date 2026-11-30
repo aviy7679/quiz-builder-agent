@@ -30,6 +30,8 @@ from agent import AGENT_NAME, __version__, ui
 from agent.config import (
     SUPPORTED_EXTENSIONS,
     default_model,
+    key_problem,
+    mask_key,
     langsmith_status,
     load_env,
     output_dir,
@@ -262,20 +264,48 @@ class Session:
 
 # ------------------------------------------------------------------ אתחול
 def ask_for_key(force: bool = False) -> bool:
-    if os.environ.get("OPENROUTER_API_KEY") and not force:
+    """מוודא שיש מפתח OpenRouter תקין. מפתח לא תקין (למשל הדבקה שגויה) לא נשמר לעולם."""
+    current = os.environ.get("OPENROUTER_API_KEY", "").strip()
+    if current and not force:
+        problem = key_problem(current)
+        if not problem:
+            return True
+        ui.error_panel("המפתח השמור אינו תקין", problem, f"מקור: {_key_source()}. הזיני מפתח חדש עכשיו.")
+    else:
+        ui.say("הזיני מפתח OpenRouter. אפשר ליצור מפתח ב- https://openrouter.ai/keys", "yellow")
+
+    for _ in range(3):
+        key = getpass.getpass("OPENROUTER_API_KEY (hidden, Enter to cancel): ").strip()
+        if not key:
+            return False
+        problem = key_problem(key)
+        if problem:
+            ui.error_panel("מפתח לא תקין", problem, "העתיקי שוב את המפתח מ-openrouter.ai/keys ונסי שוב.")
+            continue
+        os.environ["OPENROUTER_API_KEY"] = key
+        ui.info(f"Key accepted: {mask_key(key)}")
+        if ui.ask_yes_no("לשמור את המפתח לשימוש הבא (בתיקיית המשתמש)?"):
+            env = user_config_dir() / ".env"
+            env.parent.mkdir(parents=True, exist_ok=True)
+            lines = [l for l in (env.read_text("utf-8").splitlines() if env.exists() else []) if not l.startswith("OPENROUTER_API_KEY=")]
+            env.write_text("\n".join(lines + [f"OPENROUTER_API_KEY={key}"]) + "\n", encoding="utf-8")
+            ui.info(f"Saved to {env}")
         return True
-    ui.say("לא נמצא מפתח OpenRouter. אפשר ליצור מפתח ב- https://openrouter.ai/keys", "yellow")
-    key = getpass.getpass("OPENROUTER_API_KEY (hidden): ").strip()
-    if not key:
-        return False
-    os.environ["OPENROUTER_API_KEY"] = key
-    if ui.ask_yes_no("לשמור את המפתח לשימוש הבא (בתיקיית המשתמש)?"):
-        env = user_config_dir() / ".env"
-        env.parent.mkdir(parents=True, exist_ok=True)
-        lines = [l for l in (env.read_text("utf-8").splitlines() if env.exists() else []) if not l.startswith("OPENROUTER_API_KEY=")]
-        env.write_text("\n".join(lines + [f"OPENROUTER_API_KEY={key}"]) + "\n", encoding="utf-8")
-        ui.info(f"Saved to {env}")
-    return True
+    return False
+
+
+_ENV_FILES: list[Path] = []
+
+
+def _key_source() -> str:
+    """באיזה קובץ .env הוגדר המפתח – כדי שהמשתמשת תדע מה לתקן."""
+    for f in _ENV_FILES:
+        try:
+            if any(l.startswith("OPENROUTER_API_KEY=") for l in f.read_text("utf-8").splitlines()):
+                return str(f)
+        except OSError:
+            continue
+    return "משתנה סביבה"
 
 
 def log_error(exc: BaseException) -> Path:
@@ -314,7 +344,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--version", action="version", version=f"{AGENT_NAME} {__version__}")
     args = ap.parse_args(argv)
 
-    load_env()
+    _ENV_FILES.extend(load_env())
     session = Session(model=args.model or default_model(), auto_yes=args.yes)
     banner(session)
     if not ask_for_key():

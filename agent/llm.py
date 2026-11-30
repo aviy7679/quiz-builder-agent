@@ -17,7 +17,7 @@ from typing import Any, Callable, TypeVar
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
 from pydantic import BaseModel, ValidationError
 
-from .config import OPENROUTER_BASE_URL, default_model
+from .config import OPENROUTER_BASE_URL, default_model, key_problem
 from .errors import LLMOutputError, MissingAPIKeyError
 from .pricing import compute_cost
 
@@ -38,6 +38,13 @@ def get_llm(config: dict | None, model: str | None = None, temperature: float = 
         raise MissingAPIKeyError(
             "לא הוגדר OPENROUTER_API_KEY.",
             "צרי קובץ .env (לפי .env.example) או הקלידי /key בממשק.",
+        )
+    problem = key_problem(key)
+    if problem:
+        raise MissingAPIKeyError(
+            f"מפתח OpenRouter אינו תקין: {problem}",
+            "הקלידי /key והדביקי מחדש את המפתח מ-openrouter.ai/keys "
+            "(הוא מתחיל ב-sk-or- ומכיל רק אותיות באנגלית ומספרים).",
         )
     return ChatOpenAI(
         model=model or model_from_config(config),

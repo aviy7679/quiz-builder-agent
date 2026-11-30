@@ -39,6 +39,9 @@ def explain(exc: BaseException) -> tuple[str, str, str]:
     status = getattr(exc, "status_code", None)
     text = str(exc)
 
+    if isinstance(exc, UnicodeEncodeError) and "authorization" in text.lower():
+        return ("מפתח OpenRouter לא תקין", "המפתח מכיל תווים שאינם באנגלית – כנראה הודבק טקסט אחר במקום המפתח.",
+                "הקלידי /key והדביקי את המפתח מ-openrouter.ai/keys (או תקני את OPENROUTER_API_KEY בקובץ .env).")
     if status == 401 or name == "AuthenticationError":
         return ("מפתח OpenRouter לא תקין", "השרת דחה את המפתח (401).",
                 "בדקי את OPENROUTER_API_KEY בקובץ .env, או הריצי /key כדי להזין מפתח חדש.")

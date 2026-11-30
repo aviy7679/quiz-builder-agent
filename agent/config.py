@@ -83,6 +83,29 @@ def langsmith_status() -> str:
     return "off"
 
 
+def key_problem(key: str) -> str | None:
+    """בודק שמפתח OpenRouter נראה תקין. מחזיר תיאור הבעיה, או None אם תקין.
+
+    נועד לתפוס הדבקה שגויה (למשל טקסט אחר מהלוח) לפני שהמפתח נשמר או נשלח –
+    מפתח עם תווים שאינם ASCII גורם לשגיאה לא מובנת בכותרת ה-HTTP.
+    """
+    key = (key or "").strip()
+    if not key:
+        return "המפתח ריק."
+    if not key.isascii():
+        return "המפתח מכיל תווים שאינם באנגלית (כנראה הודבק טקסט אחר מהלוח)."
+    if any(c.isspace() for c in key) or '"' in key or "'" in key:
+        return "המפתח מכיל רווחים או מרכאות."
+    if len(key) < 20 or len(key) > 200:
+        return f"אורך המפתח ({len(key)} תווים) לא סביר – מפתח OpenRouter הוא כ-70 תווים."
+    return None
+
+
+def mask_key(key: str) -> str:
+    key = (key or "").strip()
+    return f"{key[:8]}…{key[-4:]} ({len(key)} chars)" if len(key) > 14 else "***"
+
+
 def output_dir() -> Path:
     custom = os.getenv("QUIZ_OUTPUT_DIR", "").strip()
     return Path(custom).expanduser() if custom else Path.cwd() / "quizzes"

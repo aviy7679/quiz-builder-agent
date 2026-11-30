@@ -30,7 +30,7 @@ jobs:
           dist\agent.exe --version
           "exit" | dist\agent.exe
         env:
-          OPENROUTER_API_KEY: sk-or-smoke-test
+          OPENROUTER_API_KEY: smoke-test-placeholder-not-a-real-key
       - uses: actions/upload-artifact@v4
         with:
           name: agent-exe
