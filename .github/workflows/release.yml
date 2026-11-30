@@ -1,0 +1,71 @@
+# בונה agent.exe על Windows ומפרסם Release – אוטומטית כשנדחף תג v* (למשל v1.0.0)
+#   git tag v1.0.0 && git push origin v1.0.0
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          pip install pyinstaller
+      - name: Build agent.exe (PyInstaller, console)
+        run: pyinstaller packaging/agent.spec --noconfirm --clean
+      - name: Smoke test
+        run: |
+          dist\agent.exe --version
+          "exit" | dist\agent.exe
+        env:
+          OPENROUTER_API_KEY: sk-or-smoke-test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-exe
+          path: dist/agent.exe
+
+  package-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Source zip for the Safe-Agents registry (byte-stable release asset)
+        run: |
+          git archive --format=zip --prefix=quiz-builder-agent/ -o quiz-builder-agent.zip HEAD
+          sha256sum quiz-builder-agent.zip | tee quiz-builder-agent.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-zip
+          path: quiz-builder-agent.zip*
+
+  release:
+    needs: [build-exe, package-source]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/')
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: QuizBuilder ${{ github.ref_name }}
+          body: |
+            **QuizBuilder – מחולל מבחנים אמריקאיים מחומר לימוד (CLI)**
+
+            * `agent.exe` – הורידו, הניחו לידו קובץ `.env` עם `OPENROUTER_API_KEY` (או הזינו את המפתח בהפעלה הראשונה) והריצו.
+            * `quiz-builder-agent.zip` – קוד המקור לקטלוג Safe-Agents (`source_url`), וה-sha256 שלו.
+          files: |
+            agent.exe
+            quiz-builder-agent.zip
+            quiz-builder-agent.zip.sha256

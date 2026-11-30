@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+
+      - name: Unit + graph tests (offline, fake LLM)
+        run: pytest -q
+
+      - name: Graph loads without API keys (Safe-Agents smoke test)
+        run: python -c "from agent.graph import graph; print(sorted(graph.get_graph().nodes))"
+
+      - name: Validate manifest.json against the Safe-Agents schema
+        run: |
+          curl -sfL https://raw.githubusercontent.com/SafeAI613/Safe-Agents/claude/stoic-newton-4hwp5c/schemas/manifest.schema.json -o /tmp/schema.json || exit 0
+          python -c "import json,jsonschema;jsonschema.Draft202012Validator(json.load(open('/tmp/schema.json')),format_checker=jsonschema.FormatChecker()).validate(json.load(open('manifest.json')));print('manifest OK')"
+
+      - name: No secrets committed
+        run: |
+          test ! -f .env
+          ! grep -rEn "sk-or-v1-[a-f0-9]{20,}|lsv2_[a-z]{2}_[a-f0-9]{20,}" --include=*.py --include=*.json --include=*.md .

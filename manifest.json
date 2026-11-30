@@ -1,0 +1,73 @@
+{
+  "name": "QuizBuilder",
+  "version": "1.0.0",
+  "description": "Creates multiple-choice quizzes (American-style exams) from study material the user provides (txt, md, pdf, docx or pasted text). It retrieves the relevant passages (RAG), writes questions grounded only in the material with an answer key, explanations and source citations, reviews quality with an evaluator loop, and saves the quiz to Markdown or Word after user approval.",
+  "creator_name": "Avigail",
+  "contact_information": "aviy7679@gmail.com",
+  "release_date": "2026-11-25",
+  "repository_url": "https://github.com/aviy/quiz-builder-agent",
+  "download_url": "https://github.com/aviy/quiz-builder-agent/releases/download/v1.0.0/agent.exe",
+  "target_audience": "Teachers, tutors, students, and creators of courses and training materials",
+  "professional_fields": [
+    "Education",
+    "Teaching",
+    "Assessment and Testing",
+    "E-learning Content Creation"
+  ],
+  "tasks_capable_of_performing": [
+    "Generate multiple-choice quizzes from a study document or pasted text",
+    "Focus a quiz on a specific chapter or topic within the material",
+    "Set the number of questions and the difficulty level (easy / medium / hard)",
+    "Create an answer key with explanations and source citations",
+    "Quality-review questions for grounding, correctness and ambiguity",
+    "Export the quiz to a Markdown or Word (.docx) file"
+  ],
+  "examples_of_suitable_questions": [
+    "צור 5 שאלות אמריקאיות ברמה בינונית מהקובץ C:\\docs\\summary.pdf",
+    "תכין מבחן של 8 שאלות ברמה קשה על פרק ג' בלבד, ושמור כקובץ Word",
+    "Make a 6-question easy quiz in Hebrew from this file",
+    "עכשיו צור עוד 3 שאלות קשות יותר מאותו חומר"
+  ],
+  "technical_specifications": {
+    "framework": "LangGraph",
+    "llm_provider": "OpenRouter",
+    "supported_models": [
+      "openai/gpt-4o-mini",
+      "anthropic/claude-haiku-4.5",
+      "google/gemini-2.5-flash",
+      "meta-llama/llama-3.3-70b-instruct:free"
+    ],
+    "features_enabled": {
+      "rag": true,
+      "web_search": false,
+      "code_execution": false,
+      "mcp_support": false,
+      "hitl": true,
+      "guardrails": true,
+      "evaluator_loop": true
+    },
+    "required_permissions": [
+      "local_file_read",
+      "local_file_write",
+      "network_access"
+    ]
+  },
+  "runtime": {
+    "manifest_version": 1,
+    "graph_id": "quiz_builder",
+    "graph_entry": "agent/graph.py:graph",
+    "python": ">=3.11,<3.14",
+    "source_url": "https://github.com/aviy/quiz-builder-agent/releases/download/v1.0.0/quiz-builder-agent.zip",
+    "input_schema": "messages",
+    "accepts_files": [".txt", ".md", ".pdf", ".docx"],
+    "hitl": true,
+    "env_optional": [
+      "QUIZ_MODEL",
+      "QUIZ_OUTPUT_DIR",
+      "LANGSMITH_API_KEY",
+      "LANGSMITH_TRACING",
+      "LANGSMITH_PROJECT"
+    ],
+    "default_model": "openai/gpt-4o-mini"
+  }
+}
