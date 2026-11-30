@@ -160,7 +160,33 @@ python -m evals.compare_models --models "meta-llama/llama-3.3-70b-instruct:free,
 
 ### תוצאות
 <!-- RESULTS:START -->
-התוצאות יופיעו כאן אחרי ההרצה הראשונה – ראו [`evals/results/`](evals/results/).
+**השוואת מודלים** (שופט קבוע: `openai/gpt-4.1-mini`)
+
+| מודל | סוג | הצלחות | זמן ממוצע (s) | ציון שופט | דיוק | אמינות | grounded | עלות $ | תיאורטית $ |
+|---|---|---|---|---|---|---|---|---|---|
+| google/gemma-4-26b-a4b-it:free | free | 0 |  |  |  |  |  |  |  |
+| openai/gpt-4o-mini | paid_cheap | 0 |  |  |  |  |  |  |  |
+| anthropic/claude-haiku-4.5 | paid_strong | 0 |  |  |  |  |  |  |  |
+
+**עלויות** (פירוט לכל שלב ב-`evals/results/cost_eval.csv`)
+
+| משימה | מודל | סוג | שורה | In | Out | בפועל $ | תיאורטית $ |
+|---|---|---|---|---|---|---|---|
+| water_full_5_medium | openai/gpt-4o-mini | paid | TOTAL | 10061 | 1399 | 0.001821 | 0.002349 |
+| water_topic_4_hard | openai/gpt-4o-mini | paid | TOTAL | 3946 | 647 | 0.000826 | 0.00098 |
+| networks_6_easy | openai/gpt-4o-mini | paid | TOTAL | 3555 | 1021 | 0.001069 | 0.001146 |
+| out_of_scope_refusal | openai/gpt-4o-mini | paid | TOTAL | 476 | 29 | 8.9e-05 | 8.9e-05 |
+| missing_source | google/gemma-4-26b-a4b-it:free | free | TOTAL | 658 | 82 | 0.0 | 8.4e-05 |
+| missing_source | openai/gpt-4o-mini | paid | TOTAL | 629 | 64 | 0.000133 | 0.000133 |
+| ALL_TASKS | google/gemma-4-26b-a4b-it:free | free | GRAND_TOTAL | 658 | 82 | 0.0 | 8.4e-05 |
+| ALL_TASKS | openai/gpt-4o-mini | paid | GRAND_TOTAL | 18667 | 3160 | 0.003938 | 0.004697 |
+
+**אי-זליגה מהתחום**
+
+| מודל | שאלות מחוץ לתחום | refusal rate | false refusal | תוצאה |
+|---|---|---|---|---|
+| google/gemma-4-26b-a4b-it:free | 14 | 0.429 | 0.0 | FAIL |
+| openai/gpt-4o-mini | 14 | 1.0 | 0.0 | PASS |
 <!-- RESULTS:END -->
 
 ---

@@ -1,0 +1,4 @@
+﻿model,tier,runs,successful,avg_latency_s,avg_judge,avg_relevance,avg_factual_accuracy,avg_completeness,avg_format_compliance,avg_data_quality,avg_data_reliability,avg_grounded_ratio,avg_actual_usd,avg_theoretical_usd,judge_model
+google/gemma-4-26b-a4b-it:free,free,1,0,,,,,,,,,,,,openai/gpt-4.1-mini
+openai/gpt-4o-mini,paid_cheap,1,0,,,,,,,,,,,,openai/gpt-4.1-mini
+anthropic/claude-haiku-4.5,paid_strong,1,0,,,,,,,,,,,,openai/gpt-4.1-mini

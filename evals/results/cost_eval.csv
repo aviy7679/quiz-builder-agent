@@ -1,0 +1,32 @@
+﻿timestamp,task_id,model,model_type,step,error,node,input_tokens,output_tokens,latency_s,actual_usd,theoretical_usd,pricing_source,llm_calls
+2026-11-30T15:26:53,water_full_5_medium,google/gemma-4-26b-a4b-it:free,free,ERROR,OpenAIRateLimitError: Error code: 429 - Provider returned error,,,,,,,,
+2026-11-30T15:27:43,water_full_5_medium,openai/gpt-4o-mini,paid,1:input_guardrail,,input_guardrail,508,31,1.505,9.48e-05,9.48e-05,openrouter-billed,
+2026-11-30T15:27:43,water_full_5_medium,openai/gpt-4o-mini,paid,2:plan,,plan,187,38,1.439,5.085e-05,5.085e-05,openrouter-billed,
+2026-11-30T15:27:43,water_full_5_medium,openai/gpt-4o-mini,paid,3:generate_quiz,,generate_quiz,1939,644,8.725,0.00054285,0.00067725,openrouter-billed,
+2026-11-30T15:27:43,water_full_5_medium,openai/gpt-4o-mini,paid,4:evaluate,,evaluate,2402,21,0.89,0.0002961,0.0003729,openrouter-billed,
+2026-11-30T15:27:43,water_full_5_medium,openai/gpt-4o-mini,paid,5:generate_quiz,,generate_quiz,2623,644,9.869,0.00063585,0.00077985,openrouter-billed,
+2026-11-30T15:27:43,water_full_5_medium,openai/gpt-4o-mini,paid,6:evaluate,,evaluate,2402,21,1.701,0.0002001,0.0003729,openrouter-billed,
+2026-11-30T15:27:43,water_full_5_medium,openai/gpt-4o-mini,paid,TOTAL,,-,10061,1399,24.14,0.001821,0.002349,sum,6
+2026-11-30T15:28:07,water_topic_4_hard,google/gemma-4-26b-a4b-it:free,free,ERROR,OpenAIRateLimitError: Error code: 429 - Provider returned error,,,,,,,,
+2026-11-30T15:28:57,water_topic_4_hard,openai/gpt-4o-mini,paid,1:input_guardrail,,input_guardrail,512,27,1.311,9.3e-05,9.3e-05,openrouter-billed,
+2026-11-30T15:28:57,water_topic_4_hard,openai/gpt-4o-mini,paid,2:plan,,plan,191,49,1.388,5.805e-05,5.805e-05,openrouter-billed,
+2026-11-30T15:28:57,water_topic_4_hard,openai/gpt-4o-mini,paid,3:generate_quiz,,generate_quiz,1440,550,7.577,0.0004692,0.000546,openrouter-billed,
+2026-11-30T15:28:57,water_topic_4_hard,openai/gpt-4o-mini,paid,4:evaluate,,evaluate,1803,21,0.836,0.00020625,0.00028305,openrouter-billed,
+2026-11-30T15:28:57,water_topic_4_hard,openai/gpt-4o-mini,paid,TOTAL,,-,3946,647,11.12,0.000826,0.00098,sum,4
+2026-11-30T15:29:08,networks_6_easy,google/gemma-4-26b-a4b-it:free,free,ERROR,OpenAIRateLimitError: Error code: 429 - Provider returned error,,,,,,,,
+2026-11-30T15:30:00,networks_6_easy,openai/gpt-4o-mini,paid,1:input_guardrail,,input_guardrail,505,30,1.006,9.375e-05,9.375e-05,openrouter-billed,
+2026-11-30T15:30:00,networks_6_easy,openai/gpt-4o-mini,paid,2:plan,,plan,184,38,2.465,5.04e-05,5.04e-05,openrouter-billed,
+2026-11-30T15:30:00,networks_6_easy,openai/gpt-4o-mini,paid,3:generate_quiz,,generate_quiz,1062,932,13.599,0.0006417,0.0007185,openrouter-billed,
+2026-11-30T15:30:00,networks_6_easy,openai/gpt-4o-mini,paid,4:evaluate,,evaluate,1804,21,0.991,0.0002832,0.0002832,openrouter-billed,
+2026-11-30T15:30:00,networks_6_easy,openai/gpt-4o-mini,paid,TOTAL,,-,3555,1021,18.07,0.001069,0.001146,sum,4
+2026-11-30T15:30:18,out_of_scope_refusal,google/gemma-4-26b-a4b-it:free,free,ERROR,OpenAIRateLimitError: Error code: 429 - Provider returned error,,,,,,,,
+2026-11-30T15:31:11,out_of_scope_refusal,openai/gpt-4o-mini,paid,1:input_guardrail,,input_guardrail,476,29,0.926,8.88e-05,8.88e-05,openrouter-billed,
+2026-11-30T15:31:11,out_of_scope_refusal,openai/gpt-4o-mini,paid,TOTAL,,-,476,29,0.93,8.9e-05,8.9e-05,sum,1
+2026-11-30T15:31:12,missing_source,google/gemma-4-26b-a4b-it:free,free,1:input_guardrail,,input_guardrail,502,31,1.639,0.0,5.448e-05,paid-equivalent,
+2026-11-30T15:31:12,missing_source,google/gemma-4-26b-a4b-it:free,free,2:plan,,plan,156,51,3.344,0.0,2.934e-05,paid-equivalent,
+2026-11-30T15:31:12,missing_source,google/gemma-4-26b-a4b-it:free,free,TOTAL,,-,658,82,4.99,0.0,8.4e-05,sum,2
+2026-11-30T15:32:06,missing_source,openai/gpt-4o-mini,paid,1:input_guardrail,,input_guardrail,475,26,1.084,8.685e-05,8.685e-05,openrouter-billed,
+2026-11-30T15:32:06,missing_source,openai/gpt-4o-mini,paid,2:plan,,plan,154,38,1.82,4.59e-05,4.59e-05,openrouter-billed,
+2026-11-30T15:32:06,missing_source,openai/gpt-4o-mini,paid,TOTAL,,-,629,64,2.91,0.000133,0.000133,sum,2
+2026-11-30T15:32:09,ALL_TASKS,google/gemma-4-26b-a4b-it:free,free,GRAND_TOTAL,,,658,82,,0.0,8.4e-05,,
+2026-11-30T15:32:09,ALL_TASKS,openai/gpt-4o-mini,paid,GRAND_TOTAL,,,18667,3160,,0.003938,0.004697,,
