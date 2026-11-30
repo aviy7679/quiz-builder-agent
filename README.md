@@ -1,14 +1,14 @@
 # QuizBuilder – מחולל מבחנים אמריקאיים מחומר לימוד
 
-[![CI](https://github.com/aviy/quiz-builder-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/aviy/quiz-builder-agent/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/aviy/quiz-builder-agent)](https://github.com/aviy/quiz-builder-agent/releases/latest)
+[![CI](https://github.com/aviy7679/quiz-builder-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/aviy7679/quiz-builder-agent/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/aviy7679/quiz-builder-agent)](https://github.com/aviy7679/quiz-builder-agent/releases/latest)
 
 **QuizBuilder** הוא Agent ממוקד-משימה: הוא מקבל חומר לימוד – קובץ `txt` / `md` / `pdf` / `docx`
 או טקסט מודבק – ומייצר ממנו **מבחן רב-ברירה** עם מפתח תשובות, הסבר לכל תשובה וציון המקור בחומר.
 כל שאלה מעוגנת בחומר בלבד ועוברת בקרת איכות, והשמירה לקובץ מתבצעת רק אחרי אישור המשתמש.
 
 **טכנולוגיות:** LangGraph · OpenRouter · LangSmith · PyInstaller  
-**הורדה:** [agent.exe – Release אחרון](https://github.com/aviy/quiz-builder-agent/releases/latest)
+**הורדה:** [agent.exe – Release אחרון](https://github.com/aviy7679/quiz-builder-agent/releases/latest)
 
 ---
 
@@ -28,14 +28,14 @@
 ## התחלה מהירה
 
 ### אפשרות א' – קובץ exe (Windows)
-1. הורידי את `agent.exe` מעמוד ה-[Releases](https://github.com/aviy/quiz-builder-agent/releases/latest).
+1. הורידי את `agent.exe` מעמוד ה-[Releases](https://github.com/aviy7679/quiz-builder-agent/releases/latest).
 2. הפעילי אותו (לחיצה כפולה או מתוך `cmd`). בהפעלה הראשונה תתבקשי להזין מפתח OpenRouter
    (אפשר לשמור אותו לפעמים הבאות), **או** הניחי ליד ה-exe קובץ `.env` לפי [`.env.example`](.env.example).
 3. הקלידי `/demo` ואז: `צור 5 שאלות ברמה בינונית על מי תהום`.
 
 ### אפשרות ב' – מקוד המקור
 ```bash
-git clone https://github.com/aviy/quiz-builder-agent.git
+git clone https://github.com/aviy7679/quiz-builder-agent.git
 cd quiz-builder-agent
 python -m venv .venv && .venv\Scripts\activate        # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
